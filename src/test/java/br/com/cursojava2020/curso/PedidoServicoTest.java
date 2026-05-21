@@ -1,6 +1,7 @@
 package br.com.cursojava2020.curso;
 
 import br.com.cursojava2020.curso.model.entities.Pedido;
+import br.com.cursojava2020.curso.model.enums.PedidoStatus;
 import br.com.cursojava2020.curso.repository.PedidoRepositorio;
 import br.com.cursojava2020.curso.service.PedidoServico;
 import org.junit.jupiter.api.BeforeEach;
@@ -12,6 +13,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.Instant;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -30,14 +32,14 @@ public class PedidoServicoTest {
 
     @BeforeEach
     void setUp() {
-        pedido = new Pedido(1L, Instant.now(), null, null, null);
+        pedido = new Pedido(1L, Instant.now(), PedidoStatus.AGUARDANDO_PAGAMENTO, null);
     }
 
     @Test
     void findAllShouldReturnListOfPedidos() {
         List<Pedido> pedidos = List.of(
-                new Pedido(1L, Instant.now(), null, null, null),
-                new Pedido(2L, Instant.now(), null, null, null)
+                new Pedido(1L, Instant.now(), PedidoStatus.AGUARDANDO_PAGAMENTO, null),
+                new Pedido(2L, Instant.now(), PedidoStatus.PAGO, null)
         );
         when(pedidoRepositorio.findAll()).thenReturn(pedidos);
 

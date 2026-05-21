@@ -54,6 +54,9 @@ public class Produto implements Serializable {
     public Produto(long l, String s) {
     }
 
+    public Produto(long l, String notebook, double v, Object o) {
+    }
+
     public Long getId() {
 		return id;
 	}

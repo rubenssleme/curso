@@ -11,6 +11,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -29,14 +30,14 @@ public class ProdutoServicoTest {
 
     @BeforeEach
     void setUp() {
-        produto = new Produto(1L, "Notebook", 2000.0, null);
+        produto = new Produto(1L, "Notebook", "Notebook potente", 2000.0, "img.jpg");
     }
 
     @Test
     void findAllShouldReturnListOfProdutos() {
         List<Produto> produtos = List.of(
-                new Produto(1L, "Notebook", 2000.0, null),
-                new Produto(2L, "Mouse", 50.0, null)
+                new Produto(1L, "Notebook", "Notebook potente", 2000.0, "img1.jpg"),
+                new Produto(2L, "Mouse", "Mouse sem fio", 50.0, "img2.jpg")
         );
         when(produtoRepositorio.findAll()).thenReturn(produtos);
 
@@ -79,8 +80,8 @@ public class ProdutoServicoTest {
 
     @Test
     void insertShouldSaveAndReturnProduto() {
-        Produto novoProduto = new Produto(null, "Teclado", 150.0, null);
-        Produto savedProduto = new Produto(3L, "Teclado", 150.0, null);
+        Produto novoProduto = new Produto(null, "Teclado", "Teclado mecânico", 150.0, "img3.jpg");
+        Produto savedProduto = new Produto(3L, "Teclado", "Teclado mecânico", 150.0, "img3.jpg");
         when(produtoRepositorio.save(novoProduto)).thenReturn(savedProduto);
 
         Produto result = produtoServico.insert(novoProduto);

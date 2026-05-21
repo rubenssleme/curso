@@ -45,6 +45,9 @@ public class Usuario implements Serializable {
     public Usuario(long l, String user1, String mail) {
     }
 
+    public Usuario(long l, String joão, String mail, String number) {
+    }
+
     public Long getId() {
 		return id;
 	}

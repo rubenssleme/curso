@@ -56,7 +56,10 @@ public class Pedido implements Serializable {
 		this.cliente = cliente;
 	}
 
-	public PedidoStatus getPedidoStatus() {
+    public Pedido(long l, Instant now, Object o, Object o1, Object o2) {
+    }
+
+    public PedidoStatus getPedidoStatus() {
 		return PedidoStatus.valueOf(pedidoStatus);
 	}
 

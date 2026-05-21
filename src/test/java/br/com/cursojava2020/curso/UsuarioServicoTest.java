@@ -33,14 +33,14 @@ public class UsuarioServicoTest {
 
     @BeforeEach
     void setUp() {
-        usuario = new Usuario(1L, "João Silva", "joao@example.com", "11999999999");
+        usuario = new Usuario(1L, "João Silva", "joao@example.com", "11999999999", "senha123");
     }
 
     @Test
     void findAllShouldReturnListOfUsuarios() {
         List<Usuario> usuarios = List.of(
-                new Usuario(1L, "João", "joao@example.com", "11999999999"),
-                new Usuario(2L, "Maria", "maria@example.com", "11888888888")
+                new Usuario(1L, "João", "joao@example.com", "11999999999", "senha1"),
+                new Usuario(2L, "Maria", "maria@example.com", "11888888888", "senha2")
         );
         when(usuarioRepositorio.findAll()).thenReturn(usuarios);
 
@@ -83,8 +83,8 @@ public class UsuarioServicoTest {
 
     @Test
     void insertShouldSaveAndReturnUsuario() {
-        Usuario novoUsuario = new Usuario(null, "Pedro", "pedro@example.com", "11777777777");
-        Usuario savedUsuario = new Usuario(3L, "Pedro", "pedro@example.com", "11777777777");
+        Usuario novoUsuario = new Usuario(null, "Pedro", "pedro@example.com", "11777777777", "senha3");
+        Usuario savedUsuario = new Usuario(3L, "Pedro", "pedro@example.com", "11777777777", "senha3");
         when(usuarioRepositorio.save(novoUsuario)).thenReturn(savedUsuario);
 
         Usuario result = usuarioServico.insert(novoUsuario);
@@ -122,7 +122,7 @@ public class UsuarioServicoTest {
 
     @Test
     void updateShouldModifyUsuarioWhenIdExists() {
-        Usuario usuarioAtualizado = new Usuario(1L, "João Silva Updated", "joao.updated@example.com", "11988888888");
+        Usuario usuarioAtualizado = new Usuario(1L, "João Silva Updated", "joao.updated@example.com", "11988888888", "senha123");
         when(usuarioRepositorio.getOne(1L)).thenReturn(usuario);
         when(usuarioRepositorio.save(usuario)).thenReturn(usuarioAtualizado);
 
